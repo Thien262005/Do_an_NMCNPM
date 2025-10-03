@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<title>Manage LuxStay - Admin Dashboard</title>
+	<link rel="stylesheet" href="css/admin.css">
+	<link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+</head>
+
+<body>
+	<!-- header -->
+	<header class="header">
+		<div class="header__content">
+			<!-- header logo -->
+			<a href="index.html" class="header__logo">
+				<img src="img/logo.png" alt="LuxStay Logo">
+			</a>
+			<!-- end header logo -->
+
+			<!-- header menu btn -->
+			<button class="header__btn" type="button" onclick="toggleSidebar()">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+			<!-- end header menu btn -->
+		</div>
+	</header>
+	<!-- end header -->
+
+	<!-- sidebar -->
+	<div class="sidebar" id="sidebar">
+		<!-- sidebar logo -->
+		<a href="index.html" class="header__logo">
+			<img src="img/logo.png" alt="LuxStay Logo" style="padding-left: 20px;">
+		</a>
+		<!-- end sidebar logo -->
+
+		<!-- sidebar user -->
+		<div class="sidebar__user">
+			<div class="sidebar__user-img">
+				<img src="img/user.svg" alt="User Avatar">
+			</div>
+			<div class="sidebar__user-info">
+				<span class="sidebar__user-name">Admin</span>
+				<span class="sidebar__user-email">admin@luxstay.com</span>
+			</div>
+			<button class="sidebar__user-btn" type="button" title="Đăng xuất">
+				<a href="logout.php" class="icon ion-ios-log-out"></a>
+			</button>
+		</div>
+		<!-- end sidebar user -->
+
+		<!-- sidebar nav -->
+		<div class="sidebar__nav-wrap">
+			<ul class="sidebar__nav">
+				<li class="sidebar__nav-item">
+					<a href="index.html" class="sidebar__nav-link sidebar__nav-link--active">
+						<i class="icon ion-ios-keypad"></i> 
+						<span>Dashboard</span>
+					</a>
+				</li>
+
+				<li class="sidebar__nav-item">
+					<a href="manage_hotels.html" class="sidebar__nav-link">
+						<i class="icon ion-ios-film"></i> 
+						<span>Quản lý khách sạn</span>
+					</a>
+				</li>
+
+				<li class="sidebar__nav-item">
+					<a href="manage_system.html" class="sidebar__nav-link">
+						<i class="icon ion-ios-film"></i> 
+						<span>Quản lý hệ thống</span>
+					</a>
+				</li>
+
+				<!-- collapse menu -->
+				<li class="sidebar__nav-item">
+					<a class="sidebar__nav-link" data-toggle="collapse" href="#collapseMenu" role="button" aria-expanded="false" aria-controls="collapseMenu" onclick="toggleCollapse()">
+						<i class="icon ion-ios-copy"></i> 
+						<span>Quản lý</span> 
+						<i class="icon ion-md-arrow-dropdown"></i>
+					</a>
+
+					<ul class="collapse sidebar__menu" id="collapseMenu">
+						<li><a href="manage_users.html">Quản lý người dùng</a></li>
+						<li><a href="manage_bookings.html">Quản lý đặt phòng</a></li>
+						<li><a href="manage_transactions.html">Quản lý giao dịch</a></li>
+						<li><a href="reports.html">Báo cáo thống kê</a></li>
+					</ul>
+				</li>
+				<!-- end collapse -->
+
+			</ul>
+		</div>
+		<!-- end sidebar nav -->
+
+		<!-- sidebar copyright -->
+		<div class="sidebar__copyright">
+			© 2024 Manage LuxStay. <br>
+			Create by <a href="index.html" target="_blank">LuxStay Team</a>
+		</div>
+		<!-- end sidebar copyright -->
+	</div>
+	<!-- end sidebar -->
+
+	<!-- main content -->
+	<main class="main">
+		<div class="container-fluid">
+			<div class="row row--grid">
+				<!-- main title -->
+				<div class="col-12">
+					<div class="main__title fade-in">
+						<h2>Dashboard</h2>
+						<a href="manage_users.html" class="main__title-link">Quản lý người dùng</a>
+					</div>
+				</div>
+				<!-- end main title -->
+
+				<!-- stats grid -->
+				<div class="col-12">
+					<div class="stats-grid fade-in">
+						<div class="stat-card">
+							<div class="stat-number" id="totalUsers">1,248</div>
+							<div class="stat-label">Tổng người dùng</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-number" id="totalHotels">156</div>
+							<div class="stat-label">Tổng khách sạn</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-number" id="totalBookings">3,847</div>
+							<div class="stat-label">Tổng đặt phòng</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-number" id="totalRevenue">25.8M</div>
+							<div class="stat-label">Doanh thu (VNĐ)</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- dashboard boxes -->
+				<div class="col-xl-6">
+					<div class="dashbox fade-in">
+						<div class="dashbox__title">
+							<h3>Quản lý người dùng</h3>
+							<div class="dashbox__wrap">
+								<a class="dashbox__refresh" href="#" onclick="refreshUserData()" title="Làm mới">
+									<i class="icon ion-ios-refresh"></i>
+								</a>
+								<a class="dashbox__more" href="manage_users.html">Xem chi tiết</a>
+							</div>
+						</div>
+
+						<div class="dashbox__content">
+							<div class="table-container">
+								<table class="table">
+									<thead>
+										<tr>
+											<th>ID</th>
+											<th>Tên</th>
+											<th>Email</th>
+											<th>Vai trò</th>
+											<th>Trạng thái</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>#001</td>
+											<td>Nguyễn Văn A</td>
+											<td>nguyenvana@email.com</td>
+											<td>Khách hàng</td>
+											<td><span class="status active">Hoạt động</span></td>
+										</tr>
+										<tr>
+											<td>#002</td>
+											<td>Trần Thị B</td>
+											<td>tranthib@email.com</td>
+											<td>Chủ khách sạn</td>
+											<td><span class="status active">Hoạt động</span></td>
+										</tr>
+										<tr>
+											<td>#003</td>
+											<td>Lê Văn C</td>
+											<td>levanc@email.com</td>
+											<td>Khách hàng</td>
+											<td><span class="status inactive">Tạm khóa</span></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xl-6">
+					<div class="dashbox fade-in">
+						<div class="dashbox__title">
+							<h3>Quản lý khách sạn</h3>
+							<div class="dashbox__wrap">
+								<a class="dashbox__refresh" href="#" onclick="refreshHotelData()" title="Làm mới">
+									<i class="icon ion-ios-refresh"></i>
+								</a>
+								<a class="dashbox__more" href="manage_hotels.html">Xem chi tiết</a>
+							</div>
+						</div>
+
+						<div class="dashbox__content">
+							<div class="table-container">
+								<table class="table">
+									<thead>
+										<tr>
+											<th>ID</th>
+											<th>Tên khách sạn</th>
+											<th>Địa điểm</th>
+											<th>Đánh giá</th>
+											<th>Trạng thái</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>#H001</td>
+											<td>Grand Hotel</td>
+											<td>Hồ Chí Minh</td>
+											<td>⭐ 4.5</td>
+											<td><span class="status active">Hoạt động</span></td>
+										</tr>
+										<tr>
+											<td>#H002</td>
+											<td>Luxury Resort</td>
+											<td>Hà Nội</td>
+											<td>⭐ 4.8</td>
+											<td><span class="status active">Hoạt động</span></td>
+										</tr>
+										<tr>
+											<td>#H003</td>
+											<td>Beach Hotel</td>
+											<td>Đà Nẵng</td>
+											<td>⭐ 4.2</td>
+											<td><span class="status pending">Chờ duyệt</span></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- recent bookings -->
+				<div class="col-12">

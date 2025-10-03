@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<title>Quản lý người dùng - Admin</title>
+	<link rel="stylesheet" href="css/admin.css">
+	<link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+</head>
+<body>
+	<header class="header">
+		<div class="header__content">
+			<a href="index.html" class="header__logo">
+				<img src="img/logo.png" alt="LuxStay Logo">
+			</a>
+			<button class="header__btn" type="button" onclick="toggleSidebar()">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+		</div>
+	</header>
+
+	<div class="sidebar" id="sidebar">
+		<a href="index.html" class="header__logo">
+			<img src="img/logo.png" alt="LuxStay Logo" style="padding-left: 20px;">
+		</a>
+
+		<div class="sidebar__user">
+			<div class="sidebar__user-img">
+				<img src="img/user.svg" alt="User Avatar">
+			</div>
+			<div class="sidebar__user-info">
+				<span class="sidebar__user-name">Admin</span>
+				<span class="sidebar__user-email">admin@luxstay.com</span>
+			</div>
+			<button class="sidebar__user-btn" type="button" title="Đăng xuất">
+				<a href="logout.php" class="icon ion-ios-log-out"></a>
+			</button>
+		</div>
+
+		<div class="sidebar__nav-wrap">
+			<ul class="sidebar__nav">
+				<li class="sidebar__nav-item">
+					<a href="index.html" class="sidebar__nav-link">
+						<i class="icon ion-ios-keypad"></i> 
+						<span>Dashboard</span>
+					</a>
+				</li>
+				<li class="sidebar__nav-item">
+					<a href="manage_hotels.html" class="sidebar__nav-link">
+						<i class="icon ion-ios-film"></i> 
+						<span>Quản lý khách sạn</span>
+					</a>
+				</li>
+				<li class="sidebar__nav-item">
+					<a class="sidebar__nav-link" data-toggle="collapse" href="#collapseMenu" role="button" aria-expanded="false" aria-controls="collapseMenu" onclick="toggleCollapse()">
+						<i class="icon ion-ios-copy"></i> 
+						<span>Quản lý</span> 
+						<i class="icon ion-md-arrow-dropdown"></i>
+					</a>
+					<ul class="collapse sidebar__menu" id="collapseMenu">
+						<li><a href="manage_users.html" class="sidebar__nav-link--active">Quản lý người dùng</a></li>
+						<li><a href="manage_bookings.html">Quản lý đặt phòng</a></li>
+						<li><a href="manage_transactions.html">Quản lý giao dịch</a></li>
+						<li><a href="reports.html">Báo cáo thống kê</a></li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+
+		<div class="sidebar__copyright">
+			© 2024 LuxStay. <br>
+			Create by <a href="index.html" target="_blank">LuxStay Team</a>
+		</div>
+	</div>
+
+	<main class="main">
+		<div class="container-fluid">
+			<div class="row row--grid">
+				<div class="col-12">
+					<div class="main__title fade-in">
+						<h2>Quản lý người dùng</h2>
+						<button class="main__title-link" onclick="showAddUserModal()">+ Thêm người dùng</button>
+					</div>
+				</div>
+
+				<!-- User Statistics -->
+				<div class="col-12">
+					<div class="stats-grid fade-in">
+						<div class="stat-card">
+							<div class="stat-number">1,248</div>
+							<div class="stat-label">Tổng người dùng</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-number">985</div>
+							<div class="stat-label">Khách hàng</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-number">258</div>
+							<div class="stat-label">Chủ khách sạn</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-number">5</div>
+							<div class="stat-label">Quản trị viên</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Filter Section -->
+				<div class="col-12">
+					<div class="card fade-in">
+						<div class="card-header">
+							<h3 class="card-title">Tìm kiếm và lọc</h3>
+						</div>
+						<div class="d-flex gap-15">
+							<div class="form-group" style="flex: 2;">
+								<input type="text" class="form-control" placeholder="Tìm kiếm theo tên, email, số điện thoại...">
+							</div>
+							<div class="form-group" style="flex: 1;">
+								<select class="form-control" onchange="filterByRole(this.value)">
+									<option value="all">Tất cả vai trò</option>
+									<option value="customer">Khách hàng</option>
+									<option value="owner">Chủ khách sạn</option>
+									<option value="admin">Quản trị viên</option>
+								</select>
+							</div>
+							<div class="form-group" style="flex: 1;">
+								<select class="form-control" onchange="filterByStatus(this.value)">
+									<option value="all">Tất cả trạng thái</option>
+									<option value="active">Hoạt động</option>
+									<option value="inactive">Tạm khóa</option>
+									<option value="banned">Đã cấm</option>
+								</select>
+							</div>
+							<div class="form-group" style="display: flex; align-items: flex-end;">
+								<button class="btn btn-success" onclick="applySearch()">Tìm kiếm</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Users List -->
+				<div class="col-12">
+					<div class="card fade-in">
+						<div class="card-header">
+							<h3 class="card-title">Danh sách người dùng</h3>
+							<div class="dashbox__wrap">
+								<a class="dashbox__refresh" href="#" onclick="refreshUserList()" title="Làm mới">
+									<i class="icon ion-ios-refresh"></i>
+								</a>
+							</div>
+						</div>
+
+						<div class="table-container">
+							<table class="table">
+								<thead>
+									<tr>
+										<th>ID</th>
+										<th>Họ tên</th>
+										<th>Email</th>
+										<th>Số điện thoại</th>
+										<th>Vai trò</th>
+										<th>Ngày đăng ký</th>
+										<th>Trạng thái</th>
+										<th>Hành động</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>#U001</td>
+										<td>Nguyễn Văn A</td>
+										<td>nguyenvana@email.com</td>
+										<td>0901234567</td>
+										<td><span class="status active">Khách hàng</span></td>
+										<td>15/12/2024</td>
+										<td><span class="status active">Hoạt động</span></td>
+										<td>
+											<button class="btn btn-sm btn-secondary" onclick="editUser('U001')">Sửa</button>
+											<button class="btn btn-sm btn-danger" onclick="blockUser('U001')">Khóa</button>
+										</td>
+									</tr>
+									<tr>
+										<td>#U002</td>
+										<td>Trần Thị B</td>
+										<td>tranthib@email.com</td>
+										<td>0912345678</td>
+										<td><span class="status confirmed">Chủ KS</span></td>
+										<td>10/12/2024</td>
+										<td><span class="status active">Hoạt động</span></td>
+										<td>
+											<button class="btn btn-sm btn-secondary" onclick="editUser('U002')">Sửa</button>
+											<button class="btn btn-sm btn-danger" onclick="blockUser('U002')">Khóa</button>
+										</td>
+									</tr>
+									<tr>
+										<td>#U003</td>
+										<td>Lê Văn C</td>
+										<td>levanc@email.com</td>
+										<td>0923456789</td>
+										<td><span class="status active">Khách hàng</span></td>
+										<td>08/12/2024</td>
+										<td><span class="status inactive">Tạm khóa</span></td>
+										<td>
+											<button class="btn btn-sm btn-secondary" onclick="editUser('U003')">Sửa</button>
+											<button class="btn btn-sm btn-success" onclick="unblockUser('U003')">Mở khóa</button>
+										</td>
+									</tr>
+									<tr>
+										<td>#U004</td>
+										<td>Phạm Thị D</td>
+										<td>phamthid@email.com</td>
+										<td>0934567890</td>
+										<td><span class="status confirmed">Chủ KS</span></td>
+										<td>05/12/2024</td>
+										<td><span class="status active">Hoạt động</span></td>
+										<td>
+											<button class="btn btn-sm btn-secondary" onclick="editUser('U004')">Sửa</button>
+											<button class="btn btn-sm btn-danger" onclick="blockUser('U004')">Khóa</button>
+										</td>
+									</tr>
+									<tr>
+										<td>#U005</td>
+										<td>Hoàng Văn E</td>
+										<td>hoangvane@email.com</td>
+										<td>0945678901</td>
+										<td><span class="status active">Khách hàng</span></td>
+										<td>01/12/2024</td>
+										<td><span class="status active">Hoạt động</span></td>
+										<td>
+											<button class="btn btn-sm btn-secondary" onclick="editUser('U005')">Sửa</button>
+											<button class="btn btn-sm btn-danger" onclick="blockUser('U005')">Khóa</button>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+
+				<!-- Pagination -->
+				<div class="col-12">
+					<div class="d-flex justify-content-between align-items-center" style="padding: 20px;">
+						<div>Hiển thị 1-5 của 1,248 người dùng</div>
+						<div class="d-flex gap-10">
+							<button class="btn btn-sm btn-secondary">« Trước</button>
+							<button class="btn btn-sm btn-success">1</button>
+							<button class="btn btn-sm btn-secondary">2</button>
+							<button class="btn btn-sm btn-secondary">3</button>
+							<button class="btn btn-sm btn-secondary">...</button>
+							<button class="btn btn-sm btn-secondary">250</button>
+							<button class="btn btn-sm btn-secondary">Sau »</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<script>
+		function toggleSidebar() {
+			document.getElementById('sidebar').classList.toggle('show');
+		}
+
+		function toggleCollapse() {
+			const menu = document.getElementById('collapseMenu');
+			menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+		}
+
+		function showAddUserModal() {
+			alert('Chức năng thêm người dùng mới');
+		}
+
+		function refreshUserList() {
+			alert('Đang làm mới danh sách...');
+		}
+
+		function filterByRole(role) {
+			alert('Lọc theo vai trò: ' + role);
+		}
+
+		function filterByStatus(status) {
+			alert('Lọc theo trạng thái: ' + status);
+		}
+
+		function applySearch() {
+			alert('Đang tìm kiếm...');
+		}
+
+		function editUser(id) {
+			alert('Chỉnh sửa người dùng: ' + id);
+		}
+
+		function blockUser(id) {
+			if(confirm('Bạn có chắc muốn khóa tài khoản người dùng ' + id + '?')) {
+				alert('Đã khóa người dùng: ' + id);
+			}
+		}
+
+		function unblockUser(id) {
+			if(confirm('Bạn có chắc muốn mở khóa tài khoản người dùng ' + id + '?')) {
+				alert('Đã mở khóa người dùng: ' + id);
+			}
+		}
+	</script>
+</body>
+</html>
